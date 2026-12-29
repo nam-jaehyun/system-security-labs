@@ -1,0 +1,2 @@
+type=AVC msg=audit(1798250400.101:311): avc:  denied  { name_connect } for  pid=1432 comm="httpd" dest=9000 scontext=system_u:system_r:httpd_t:s0 tcontext=system_u:object_r:http_port_t:s0 tclass=tcp_socket permissive=0
+type=AVC msg=audit(1798250460.207:319): avc:  denied  { read } for  pid=1432 comm="httpd" name="index.html" dev="vda1" ino=8123 scontext=system_u:system_r:httpd_t:s0 tcontext=unconfined_u:object_r:user_home_t:s0 tclass=file permissive=0

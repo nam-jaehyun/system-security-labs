@@ -1,0 +1,10 @@
+# 분석 도구가 든 컨테이너. 네트워크가 없고, 이미지는 읽기 전용으로 연결한다
+services:
+  lab:
+    build: lab
+    network_mode: none
+    environment: {TZ: Asia/Seoul}
+    cap_add: [SYS_PTRACE]
+    volumes: ["./images:/lab/images:ro", "./out:/lab/out", "./note.py:/lab/note.py:ro", "./merge.py:/lab/merge.py:ro"]
+    command: sleep infinity
+    init: true

@@ -1,0 +1,6 @@
+# /etc/pam.d/market: 하늘마켓 직원용 프로그램 market의 PAM 스택
+auth     required                    pam_faillock.so preauth
+auth     sufficient                  pam_unix.so
+auth     [default=die]               pam_faillock.so authfail
+account  required                    pam_faillock.so
+account  required                    pam_unix.so

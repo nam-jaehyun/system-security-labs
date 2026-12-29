@@ -1,0 +1,9 @@
+- title: token file opened
+  level: high
+  when: {act: read, target|endswith: .market/token}
+- title: outbound connection
+  level: medium
+  when: {act: connect}
+- title: home folder written
+  level: medium
+  when: {act: write, target|startswith: /home/}

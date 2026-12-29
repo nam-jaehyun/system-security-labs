@@ -1,0 +1,8 @@
+services:
+  lab:
+    build: .
+    volumes: [".:/lab"]
+    command: sleep infinity
+    init: true
+    environment: {UBSAN_OPTIONS: symbolize=0}
+    network_mode: none

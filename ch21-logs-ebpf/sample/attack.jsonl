@@ -1,0 +1,11 @@
+{"t": 10, "kind": "login_fail", "user": "manager", "ip": "198.51.100.23"}
+{"t": 30, "kind": "login_fail", "user": "manager", "ip": "198.51.100.23"}
+{"t": 50, "kind": "login_fail", "user": "manager", "ip": "198.51.100.23"}
+{"t": 70, "kind": "login_fail", "user": "manager", "ip": "198.51.100.23"}
+{"t": 90, "kind": "login_fail", "user": "manager", "ip": "198.51.100.23"}
+{"t": 110, "kind": "login_fail", "user": "manager", "ip": "198.51.100.23"}
+{"t": 140, "kind": "login_ok", "user": "manager", "ip": "198.51.100.23", "bad": 1}
+{"t": 200, "kind": "read", "user": "market", "exe": "/usr/bin/market-app", "path": "/srv/customers.csv"}
+{"t": 260, "kind": "read", "user": "manager", "exe": "/usr/bin/scp", "path": "/srv/customers.csv", "bad": 1}
+{"t": 300, "kind": "login_ok", "user": "hana-ops", "ip": "192.0.2.10"}
+{"t": 2100, "kind": "login_ok", "user": "manager", "ip": "198.51.100.23", "bad": 1}

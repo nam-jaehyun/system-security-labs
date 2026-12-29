@@ -1,0 +1,15 @@
+# 관찰할 프로그램을 격리하는 컨테이너. 네트워크가 없고, 쓸 수 있는 곳은 메모리에 만든 홈과 /tmp뿐이다
+services:
+  box:
+    build: box
+    hostname: pc-17
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 100
+    mem_limit: 256m
+    init: true
+    environment: {BAIT: "${BAIT:-1}"}
+    volumes: ["./box/start.sh:/start.sh:ro"]
+    tmpfs: ["/tmp", "/home/manager:uid=1500,gid=1500"]

@@ -1,0 +1,8 @@
+services:
+  staff:
+    build: .
+    hostname: staff
+    network_mode: none
+    init: true
+    command: sleep infinity
+    volumes: ["./lab:/lab:ro"]

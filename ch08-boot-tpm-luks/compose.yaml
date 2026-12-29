@@ -1,0 +1,9 @@
+# 소프트웨어로 만든 TPM(swtpm)이 들어 있는 연습용 컴퓨터. 실습 VM의 부팅 설정과 진짜 TPM은 건드리지 않는다
+services:
+  pc:
+    build: .
+    hostname: pc
+    network_mode: none
+    volumes: ["./tools:/tools:ro", "./parts:/parts:ro", "./work:/work"]
+    working_dir: /work
+    command: ["/tools/power.sh", "wait"]

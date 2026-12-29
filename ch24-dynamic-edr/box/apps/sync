@@ -1,0 +1,8 @@
+#!/bin/sh
+# 자동 시작 항목을 흉내 낸 텍스트 파일을 만들고, 미끼 토큰이 있으면 크기만 센 뒤, 문서용 주소에 접속을 시도한다. 읽은 내용은 보내지 않는다
+mkdir -p ~/.config/autostart
+echo "Exec=/opt/apps/sync" > ~/.config/autostart/calendar-sync.desktop
+hostname > /dev/null
+[ -f ~/.market/token ] && wc -c < ~/.market/token > /tmp/.sync-size
+/opt/apps/knock 192.0.2.10 443
+sleep 2

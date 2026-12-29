@@ -1,0 +1,6 @@
+# 조사할 서버(shop-1), 로그 서버(log-1), 새로 만든 서버(shop-new). 셋 다 네트워크에 연결하지 않는다
+x-base: &base {network_mode: none, init: true}
+services:
+  shop-1: {<<: *base, build: {context: server, target: shop}}
+  log-1: {<<: *base, build: {context: server, target: log}}
+  shop-new: {<<: *base, build: {context: server, target: new}, profiles: [new]}

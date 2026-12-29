@@ -1,0 +1,4 @@
+[Unit]
+Description=receipt service (practice)
+[Service]
+ExecStart=/usr/bin/python3 /opt/receipt/receipt.py

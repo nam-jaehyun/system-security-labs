@@ -1,0 +1,8 @@
+# 고객이 접속하는 웹 서버 (연습용으로 만든 목록)
+exposure internet
+apache2 2.4.58-1ubuntu8
+openssh 1:9.6p1-3ubuntu13
+openssl 3.0.13-0ubuntu3.5
+expat 2.6.1-2ubuntu0.3
+sudo 1.9.15p5-3ubuntu5.24.04.1
+linux 6.8.0-71.71

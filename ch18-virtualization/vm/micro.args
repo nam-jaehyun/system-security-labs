@@ -1,0 +1,5 @@
+# 짧게 실행하는 작은 VM: PCI가 없는 머신 타입
+-machine microvm,pit=off,pic=off,rtc=off -m 512
+-nodefaults -no-user-config
+-netdev user,id=n0 -device virtio-net-device,netdev=n0
+-serial null

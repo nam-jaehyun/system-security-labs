@@ -1,0 +1,5 @@
+# 서버에 필요한 것만: 기본 장치를 빼고 하나씩 더한다
+-machine q35,usb=off,vmport=off -m 512
+-nodefaults
+-netdev user,id=n0 -device virtio-net-pci,netdev=n0
+-serial null

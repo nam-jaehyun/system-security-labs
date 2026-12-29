@@ -1,0 +1,8 @@
+services:
+  lab:
+    build: lab
+    image: ch18-lab
+    network_mode: none
+    volumes: [".:/lab:ro"]
+    tmpfs: ["/tmp:exec"]
+    command: sleep infinity

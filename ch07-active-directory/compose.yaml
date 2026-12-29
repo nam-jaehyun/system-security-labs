@@ -1,0 +1,24 @@
+# 하늘마켓의 도메인 컨트롤러(dc)와 직원의 PC(pc). 두 컨테이너끼리만 통신한다
+services:
+  dc:
+    build: dc
+    hostname: dc1
+    domainname: corp.market.example.com
+    networks: { corp: { ipv4_address: 172.28.7.10 } }
+    dns: 127.0.0.1
+    volumes: ["./dc:/lab:ro"]
+    healthcheck: { test: ["CMD-SHELL", "test -f /var/lib/samba/ready && bash -c ': </dev/tcp/127.0.0.1/88'"], interval: 3s, retries: 60 }
+  pc:
+    build: pc
+    depends_on: { dc: { condition: service_healthy } }
+    hostname: pc-01
+    dns: 172.28.7.10
+    dns_search: corp.market.example.com
+    networks: { corp: { ipv4_address: 172.28.7.20 } }
+    volumes: ["./pc:/lab:ro"]
+    working_dir: /lab
+    command: sleep infinity
+networks:
+  corp:
+    internal: true
+    ipam: { config: [{ subnet: 172.28.7.0/24 }] }

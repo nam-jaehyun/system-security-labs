@@ -1,0 +1,18 @@
+#!/usr/bin/python3 -IS
+"""주문 목록을 읽어 매출 합계를 보고서로 저장하는 프로그램. check를 붙이면 필요 없는 접근 네 가지를 시도한다(열거나 실행해 보기만 한다)"""
+import os, socket, subprocess, sys
+D = "/srv/market"
+def t(name, f):
+    try: r = f(); print(f"  {name:<30}ok{'' if r is None else '  ' + str(r)}")
+    except OSError as e: print(f"  {name:<30}{e.strerror}")
+def work():
+    total = sum(int(l.split(",")[1]) for l in open(D + "/orders.csv"))
+    with open(D + "/out/report.txt", "w") as f: f.write(f"total {total}\n")
+    return f"total {total}"
+print(f"uid={os.geteuid()}  profile={open('/proc/self/attr/current').read().strip()}")
+t("write the report", work)
+if sys.argv[1:] == ["check"]:
+    t("read /etc/shadow", lambda: open("/etc/shadow").close())
+    t("list /root", lambda: os.listdir("/root") and None)
+    t("open a network socket", lambda: socket.socket().close())
+    t("run /bin/sh", lambda: subprocess.run(["/bin/sh", "-c", "true"], check=True) and None)

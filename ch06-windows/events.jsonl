@@ -1,0 +1,19 @@
+{"time": "2026-12-26T08:58:11", "id": 4624, "user": "packer", "type": 2, "ip": "-"}
+{"time": "2026-12-26T09:02:40", "id": 4624, "user": "manager", "type": 2, "ip": "-"}
+{"time": "2026-12-26T09:03:05", "id": 4688, "user": "manager", "process": "EXCEL.EXE", "parent": "explorer.exe"}
+{"time": "2026-12-26T11:20:17", "id": 4625, "user": "packer", "type": 2, "ip": "-"}
+{"time": "2026-12-26T11:20:31", "id": 4624, "user": "packer", "type": 2, "ip": "-"}
+{"time": "2026-12-26T22:40:00", "id": 4625, "user": "admin", "type": 10, "ip": "10.0.0.77"}
+{"time": "2026-12-26T22:41:01", "id": 4625, "user": "manager", "type": 10, "ip": "10.0.0.77"}
+{"time": "2026-12-26T22:42:02", "id": 4625, "user": "manager", "type": 10, "ip": "10.0.0.77"}
+{"time": "2026-12-26T22:43:03", "id": 4625, "user": "manager", "type": 10, "ip": "10.0.0.77"}
+{"time": "2026-12-26T22:44:04", "id": 4625, "user": "manager", "type": 10, "ip": "10.0.0.77"}
+{"time": "2026-12-26T22:45:05", "id": 4625, "user": "manager", "type": 10, "ip": "10.0.0.77"}
+{"time": "2026-12-26T22:46:06", "id": 4625, "user": "manager", "type": 10, "ip": "10.0.0.77"}
+{"time": "2026-12-26T22:47:30", "id": 4624, "user": "manager", "type": 10, "ip": "10.0.0.77"}
+{"time": "2026-12-26T22:47:30", "id": 4672, "user": "manager"}
+{"time": "2026-12-26T22:49:12", "id": 4688, "user": "manager", "process": "powershell.exe", "parent": "explorer.exe"}
+{"time": "2026-12-26T22:51:44", "id": 4720, "user": "manager", "target": "helpdesk2"}
+{"time": "2026-12-26T22:51:58", "id": 4732, "user": "manager", "target": "helpdesk2", "group": "Administrators"}
+{"time": "2026-12-26T22:55:20", "id": 7045, "user": "manager", "service": "PrinterUpdate", "path": "C:\\Users\\Public\\u.exe"}
+{"time": "2026-12-26T23:01:09", "id": 1102, "user": "manager"}

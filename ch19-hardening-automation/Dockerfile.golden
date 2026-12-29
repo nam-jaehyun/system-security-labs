@@ -1,0 +1,7 @@
+# Golden Image: 빌드할 때 같은 Role을 실행해 설정을 미리 적용한다
+# sshd -t로 검사하려면 호스트 키가 필요해 잠깐 만들고, 이미지에 남지 않게 같은 RUN에서 지운다
+FROM ch19-target
+RUN apt-get update && apt-get install -y --no-install-recommends ansible-core >/dev/null
+COPY site /site
+RUN ssh-keygen -A && cd /site && ANSIBLE_CONFIG= ansible-playbook -i localhost, -c local harden.yml \
+ && apt-get purge -y ansible-core >/dev/null && apt-get autoremove -y --purge >/dev/null && rm -rf /etc/ssh/ssh_host_* /site /root/.ansible /var/lib/apt/lists/*

@@ -1,0 +1,4 @@
+#!/bin/sh
+# 정상 프로그램 1: 새 버전이 있는지 확인한다
+cat /etc/os-release > /dev/null
+/opt/apps/knock 198.51.100.20 443

@@ -1,0 +1,9 @@
+{
+ "sales.xlsx":      "O:S-1-5-21-7-7-7-1001G:BAD:PAI(A;;FA;;;SY)(A;;FA;;;BA)(A;;0x1301bf;;;S-1-5-21-7-7-7-1101)",
+ "memo.txt":        "O:S-1-5-21-7-7-7-1001G:BAD:AI(A;ID;FA;;;SY)(A;ID;FA;;;S-1-5-21-7-7-7-1001)(A;ID;FR;;;BU)",
+ "bonus.xlsx":      "O:BAG:BAD:AI(D;;FA;;;S-1-5-21-7-7-7-1002)(A;;FR;;;AU)(A;ID;FA;;;BA)",
+ "order.xlsx":      "O:BAG:BAD:AI(A;;FR;;;S-1-5-21-7-7-7-1002)(D;ID;FA;;;BU)(A;ID;FA;;;BA)",
+ "hosts":           "O:SYG:SYD:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)",
+ "download.tmp":    "O:S-1-5-21-7-7-7-1001G:BAD:(A;;FA;;;S-1-5-21-7-7-7-1001)S:(ML;;NW;;;LW)",
+ "empty.txt":       "O:BAG:BAD:P"
+}

@@ -1,0 +1,4 @@
+#!/bin/sh
+# 정상 프로그램 2: 토큰을 읽고 하늘마켓에 접속한다
+wc -c < ~/.market/token > /dev/null
+/opt/apps/knock 198.51.100.7 443

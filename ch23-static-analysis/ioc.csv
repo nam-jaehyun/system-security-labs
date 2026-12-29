@@ -1,0 +1,9 @@
+type,value,seen_in,confidence,until,tlp,note
+file-hash,HASH1,coupon_helper,high,-,GREEN,처음 신고된 파일
+file-hash,HASH2,invoice.pdf,high,-,GREEN,확장자만 PDF인 실행 파일
+file-hash,HASH3,coupon_new,high,-,GREEN,나중에 나온 버전
+ip,192.0.2.10,coupon_helper,medium,2027-01-24,GREEN,TCP 8080번 포트
+ip,198.51.100.7,invoice.pdf,medium,2027-01-24,GREEN,TCP 8080번 포트
+ip,203.0.113.90,coupon_new,medium,2027-01-24,GREEN,TCP 8080번 포트
+path,/tmp/.coupon-helper,coupon_helper invoice.pdf,high,-,GREEN,24일에 실행하면 실행 시각을 적는다
+request,/coupon/list?pc=,coupon_helper invoice.pdf coupon_new,high,-,GREEN,pc 뒤에 호스트 이름을 넣어 보낸다

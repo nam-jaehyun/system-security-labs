@@ -1,0 +1,7 @@
+# 내부망의 데이터베이스 서버 (연습용으로 만든 목록)
+exposure internal
+postgresql-16 16.4-0ubuntu0.24.04.2
+libxml2 2.9.14+dfsg-1.3ubuntu3.3
+openssh 1:9.6p1-3ubuntu13.8
+sudo 1.9.15p5-3ubuntu5
+linux 6.8.0-57.59

@@ -1,0 +1,28 @@
+# 운영체제와 편집기
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# 비밀 값 (예시는 *.example)
+.env
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# 실습 중 받은 패킷 캡처
+*.pcap
+*.pcapng
+
+# 실습에 쓰는 파일이라 올린다 (값은 실습용으로 지어낸 것)
+!ch02-packet-analysis/samples/office.pcap
+!ch16-sandbox/app/secret.key

@@ -1,0 +1,10 @@
+name,does
+gethostname,read the name of this host
+socket,open a network socket
+connect,connect to an address
+write,write to a file or socket
+fopen,open a file
+time,read the clock
+localtime,split a date into parts
+alarm,stop after some seconds
+inet_pton,turn text into an address

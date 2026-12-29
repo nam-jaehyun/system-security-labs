@@ -1,0 +1,11 @@
+# enforce 모드: 주문 목록을 읽는 규칙은 있지만 보고서를 쓰는 규칙이 빠졌다
+abi <abi/4.0>,
+include <tunables/global>
+profile market-report /usr/local/bin/market-report {
+  include <abstractions/base>
+  include <abstractions/python>
+  /usr/bin/python3* ix,
+  /usr/local/bin/market-report r,
+  @{PROC}/@{pid}/attr/current r,
+  /srv/market/orders.csv r,
+}

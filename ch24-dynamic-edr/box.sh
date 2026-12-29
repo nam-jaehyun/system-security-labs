@@ -1,0 +1,3 @@
+#!/bin/bash
+# 컨테이너 안에서 명령을 실행한다. usage: ./box.sh 명령 …
+exec docker compose exec -T box "$@"

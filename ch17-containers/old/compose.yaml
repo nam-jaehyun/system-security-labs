@@ -1,0 +1,11 @@
+# 급히 만든 설정. 컨테이너를 만들기만 하고 점검한다(실행하지 않는다)
+services:
+  order:
+    build: {context: .., dockerfile: old/Dockerfile}
+    image: order:old
+    container_name: order-old
+    privileged: true
+    pid: host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /etc:/host-etc

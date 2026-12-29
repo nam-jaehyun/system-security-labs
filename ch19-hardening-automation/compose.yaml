@@ -1,0 +1,34 @@
+services:
+  control:
+    build: control
+    image: ch19-control
+    volumes: ["./site:/site:ro", "./audit.py:/audit.py:ro", "keys:/keys"]
+    networks: [lab]
+    command: sleep infinity
+  web1: &target
+    build: target
+    image: ch19-target
+    hostname: web1
+    volumes: ["keys:/keys:ro"]
+    networks: [lab]
+    depends_on: [control]
+  web2:
+    <<: *target
+    hostname: web2
+  golden:
+    build: {context: ., dockerfile: Dockerfile.golden}
+    image: market-golden
+    hostname: golden
+    profiles: [image]
+    network_mode: none          # 이미지를 점검할 때는 네트워크가 필요 없다
+    volumes: ["./audit.py:/audit.py:ro"]
+    command: python3 /audit.py
+  old:
+    image: ch19-target
+    hostname: old
+    profiles: [image]
+    network_mode: none
+    volumes: ["./audit.py:/audit.py:ro"]
+    command: python3 /audit.py
+volumes: {keys: {}}
+networks: {lab: {internal: true}}

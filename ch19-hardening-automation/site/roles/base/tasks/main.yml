@@ -1,0 +1,34 @@
+- name: sshd settings
+  ansible.builtin.template:
+    src: sshd.conf.j2
+    dest: /etc/ssh/sshd_config.d/00-market.conf
+    mode: "0600"
+    validate: /usr/sbin/sshd -t -f %s
+  notify: reload sshd
+
+- name: remove packages
+  ansible.builtin.apt:
+    name: "{{ drop_packages }}"
+    state: absent
+
+- name: file modes
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    mode: "{{ item.mode }}"
+  loop:
+    - {path: /etc/crontab, mode: "0600"}
+    - {path: /opt/market/app.conf, mode: "0640"}
+  loop_control: {label: "{{ item.path }}"}
+
+- name: default umask
+  ansible.builtin.lineinfile:
+    path: /etc/login.defs
+    regexp: '^UMASK\s'
+    line: "UMASK\t\t{{ umask_value }}"
+
+- name: lock temporary users
+  ansible.builtin.user:
+    name: "{{ item }}"
+    shell: /usr/sbin/nologin
+    password_lock: true
+  loop: "{{ locked_users }}"

@@ -1,0 +1,5 @@
+- name: reload sshd
+  ansible.builtin.command: pkill -HUP -o -x sshd
+  register: hup
+  changed_when: hup.rc == 0
+  failed_when: hup.rc > 1        # 1은 실행 중인 sshd가 없다는 뜻이다(이미지를 빌드할 때)

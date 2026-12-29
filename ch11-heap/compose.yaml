@@ -1,0 +1,9 @@
+# gcc, Sanitizer, Valgrind가 든 실습 컨테이너. 소스는 읽기 전용으로 마운트하고, 컴파일한 프로그램은 컨테이너 안에만 생긴다
+services:
+  dev:
+    build: .
+    hostname: dev
+    network_mode: none
+    volumes: ["./src:/src:ro", "./tools:/tools:ro"]
+    working_dir: /build
+    command: ["/tools/build.sh", "wait"]

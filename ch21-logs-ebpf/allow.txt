@@ -1,0 +1,2 @@
+market /usr/bin/market-app
+root /usr/bin/backup

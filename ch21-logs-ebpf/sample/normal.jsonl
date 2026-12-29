@@ -1,0 +1,7 @@
+{"t": 0, "kind": "read", "user": "market", "exe": "/usr/bin/market-app", "path": "/srv/customers.csv"}
+{"t": 60, "kind": "login_fail", "user": "duri-ops", "ip": "192.0.2.11"}
+{"t": 70, "kind": "login_fail", "user": "duri-ops", "ip": "192.0.2.11"}
+{"t": 90, "kind": "login_ok", "user": "duri-ops", "ip": "192.0.2.11"}
+{"t": 400, "kind": "read", "user": "root", "exe": "/usr/bin/backup", "path": "/srv/customers.csv"}
+{"t": 700, "kind": "read", "user": "root", "exe": "/usr/bin/rsync", "path": "/srv/customers.csv"}
+{"t": 1200, "kind": "read", "user": "market", "exe": "/usr/bin/market-app", "path": "/srv/customers.csv"}

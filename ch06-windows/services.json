@@ -1,0 +1,9 @@
+{
+ "LabelPrinter\\":             "O:BAG:BAD:(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1301bf;;;AU)",
+ "LabelPrinter\\printer.exe":  "O:BAG:BAD:(A;;FA;;;SY)(A;;FA;;;BA)(A;;0x1301bf;;;AU)",
+ "OrderSync\\sync.exe":        "O:SYG:SYD:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)",
+ "backup\\keys.txt":           "O:BAG:BAD:(A;;FA;;;BA)(A;;FR;;;WD)",
+ "share\\public":              "O:BAG:BAD:NO_ACCESS_CONTROL",
+ "service:OrderSync":          "D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)",
+ "service:LabelPrinter":       "D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPLOCRRC;;;AU)"
+}

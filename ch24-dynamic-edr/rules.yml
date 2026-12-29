@@ -1,0 +1,18 @@
+- title: token opened by unknown program
+  id: token
+  level: medium
+  when: {act: read, target|endswith: .market/token}
+  not: {prog: market-cli}
+- title: connection outside the list
+  id: connect
+  level: medium
+  when: {act: connect}
+  not: {target|startswith: 198.51.100.}
+- title: autostart entry written
+  id: autostart
+  level: medium
+  when: {act: write, target|contains: /autostart/}
+- title: token, then connection in one process tree
+  level: critical
+  sequence: [token, connect]
+  within_ms: 10000

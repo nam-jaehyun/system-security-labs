@@ -1,0 +1,7 @@
+services:
+  lab:
+    build: lab
+    image: ch20-lab
+    hostname: lab
+    volumes: [".:/lab:ro"]
+    command: python3 -u -c "import ssl, time; print('pay service', ssl.OPENSSL_VERSION); time.sleep(3600)"

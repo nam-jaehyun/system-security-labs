@@ -1,0 +1,3 @@
+#!/bin/sh
+# 정상 프로그램 3: 메모를 묶어 백업한다
+mkdir -p ~/backup; tar -cf ~/backup/notes.tar -C ~ notes

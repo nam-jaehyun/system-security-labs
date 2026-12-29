@@ -1,0 +1,9 @@
+// 컨테이너(cgroup) 안의 세 가지 행동을 밖에서 기록한다: 실행, 파일 열기, 접속 시도
+#ifndef BPFTRACE_HAVE_BTF
+#include <linux/in.h>
+#endif
+BEGIN { printf("ready\n"); }
+tracepoint:sched:sched_process_exec /cgroup == $1/ { printf("%llu|exec|%d|%d|%s|%s\n", elapsed / 1000000, pid, curtask->real_parent->tgid, comm, str(args->filename)); }
+tracepoint:syscalls:sys_enter_openat /cgroup == $1/ { printf("%llu|%s|%d|%d|%s|%s\n", elapsed / 1000000, (args->flags & 3) != 0 ? "write" : "read", pid, curtask->real_parent->tgid, comm, str(args->filename)); }
+tracepoint:syscalls:sys_enter_creat /cgroup == $1/ { printf("%llu|write|%d|%d|%s|%s\n", elapsed / 1000000, pid, curtask->real_parent->tgid, comm, str(args->pathname)); }
+tracepoint:syscalls:sys_enter_connect /cgroup == $1/ { $a = (struct sockaddr_in *)args->uservaddr; if ($a->sin_family == 2) { $p = $a->sin_port; printf("%llu|connect|%d|%d|%s|%s:%d\n", elapsed / 1000000, pid, curtask->real_parent->tgid, comm, ntop(2, $a->sin_addr.s_addr), (($p & 0xff) << 8) | ($p >> 8)); } }

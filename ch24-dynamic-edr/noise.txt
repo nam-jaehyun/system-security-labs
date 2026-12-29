@@ -1,0 +1,12 @@
+[|]$
+/(usr/)?lib
+/etc/ld
+/etc/(passwd|group|nsswitch.conf|localtime)
+/dev/
+/proc/
+locale
+_pth$
+pyvenv|pybuilddir|pycache
+read.*[|]/opt/apps/
+[|]runc
+[|]/usr/local/bin/python3

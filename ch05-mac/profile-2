@@ -1,0 +1,13 @@
+# 완성한 프로필: 보고서 쓰기를 허용하고, /etc/shadow는 항상 거부하고 기록한다
+abi <abi/4.0>,
+include <tunables/global>
+profile market-report /usr/local/bin/market-report {
+  include <abstractions/base>
+  include <abstractions/python>
+  /usr/bin/python3* ix,
+  /usr/local/bin/market-report r,
+  @{PROC}/@{pid}/attr/current r,
+  /srv/market/orders.csv r,
+  /srv/market/out/report.txt w,
+  audit deny /etc/shadow rwklx,
+}

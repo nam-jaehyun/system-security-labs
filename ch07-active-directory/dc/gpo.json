@@ -1,0 +1,4 @@
+[
+  {"keyname": "Software\\Policies\\Microsoft\\Windows NT\\DNSClient",
+   "valuename": "EnableMulticast", "class": "MACHINE", "type": 4, "data": 0}
+]

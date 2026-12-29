@@ -1,0 +1,9 @@
+services:
+  collector:
+    image: python:3.13-alpine
+    container_name: collector
+    init: true
+    volumes: ["./collector:/app:ro", "logs:/logs"]
+    ports: ["127.0.0.1:6514:6514"]
+    command: python -u /app/collect.py
+volumes: {logs: {}}

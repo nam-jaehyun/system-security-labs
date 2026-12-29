@@ -1,0 +1,10 @@
+# 분석 도구와 연습용 파일이 든 컨테이너. 네트워크가 없다
+services:
+  lab:
+    build: lab
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    volumes: ["./rules.yar:/lab/rules.yar:ro", "./rules_loose.yar:/lab/rules_loose.yar:ro", "./ioc.csv:/lab/ioc.csv:ro", "./lab/sections.py:/lab/sections.py:ro", "./lab/words.py:/lab/words.py:ro", "./lab/imports.py:/lab/imports.py:ro", "./lab/imports.csv:/lab/imports.csv:ro", "./lab/xref.py:/lab/xref.py:ro", "./lab/ioc.py:/lab/ioc.py:ro"]
+    command: sleep infinity
+    init: true

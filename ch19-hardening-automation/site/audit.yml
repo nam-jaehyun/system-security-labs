@@ -1,0 +1,10 @@
+- name: audit
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: read
+      ansible.builtin.script: {cmd: /audit.py, executable: python3}
+      changed_when: false
+      register: a
+    - name: show
+      ansible.builtin.debug: {msg: "{{ a.stdout | trim }}"}

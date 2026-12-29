@@ -1,0 +1,5 @@
+# 기준값. 서버마다 다른 값은 host_vars에 이유와 함께 적는다
+ssh_max_tries: 4
+umask_value: "027"
+drop_packages: [telnet, ftp]
+locked_users: [tmpadmin]

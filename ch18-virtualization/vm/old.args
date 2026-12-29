@@ -1,0 +1,4 @@
+# 급히 만든 VM: 머신 타입의 기본 장치에 USB까지 더한다
+-machine pc -m 512
+-device usb-ehci -device usb-tablet
+-netdev user,id=n0 -device e1000,netdev=n0

@@ -1,0 +1,9 @@
+services:
+  files:
+    build: .
+    hostname: files
+    network_mode: none
+    init: true
+    command: sleep infinity
+    sysctls: {net.ipv4.ip_unprivileged_port_start: 1024}   # 일반 서버처럼 1024보다 작은 포트는 NET_BIND_SERVICE가 있어야 연다
+    volumes: ["./lab:/lab:ro"]

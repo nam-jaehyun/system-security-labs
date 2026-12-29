@@ -1,0 +1,9 @@
+services:
+  lab:
+    build: .
+    volumes: [".:/lab"]
+    command: sleep infinity
+    init: true
+    network_mode: none
+    security_opt: ["seccomp=unconfined"]   # ThreadSanitizer가 자기 주소 배치를 바꿔 다시 실행할 때 필요하다
+    environment: {LANG: C.UTF-8}
